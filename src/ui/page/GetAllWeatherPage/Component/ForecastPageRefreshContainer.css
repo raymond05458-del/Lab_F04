@@ -1,0 +1,16 @@
+#refresh-btn{
+  width:48px;
+  height:48px;
+  border:2px white solid;
+  border-radius: 8px;
+  /*background-color: #9a9696;*/
+  background-image: url("./../assets/sync.png");
+  background-position: center;
+  background-size: contain;
+  transition: 1s;
+}
+#refresh-btn:hover{
+  cursor:pointer;
+  border-radius :50%;
+  rotate:3600deg;
+}
