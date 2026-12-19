@@ -1,4 +1,4 @@
-import GetAllWeatherPage from "./ui/page";
+import GetAllWeatherPage from "./ui/page/GetAllWeatherPage";
 
 function App() {
   return (

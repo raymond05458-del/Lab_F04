@@ -1,7 +1,12 @@
 import {Table} from "react-bootstrap";
 import ResultTableRow from "./ResultTableRow.tsx";
+import type {ForecastDto} from "../../../../data/OpenWeather/ForecastType.ts";
 
-export default function ResultTable(){
+interface Props{
+    forecastDto:ForecastDto
+}
+
+export default function ResultTable({forecastDto}:Props){
     return (
         <Table striped bordered hover variant = "dark">
             <thead>
@@ -16,10 +21,12 @@ export default function ResultTable(){
             </thead>
             <tbody>
             {
-                Array.from({length:40}).map(()=>(
-                    <ResultTableRow/>
+                forecastDto.list.map((listItem)=>(
+                    <ResultTableRow
+                        key = {listItem.dt}
+                        listItem ={listItem}
+                    />
                 ))
-
             }
             </tbody>
         </Table>
