@@ -5,7 +5,7 @@ export default function ResultTableRow(){
             <td>Time</td>
             <td>Temperature(Min/Max)</td>
             <td>Humidity(%)</td>
-            <td><img width = {64} className = "bg-transparent" src={''}alt="testing"/></td>
+            <td><img width = {64} className = "bg-transparent" src={''} alt="testing"/></td>
 
         </tr>
     )
