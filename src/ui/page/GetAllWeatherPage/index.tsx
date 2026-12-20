@@ -6,6 +6,9 @@ import type {ForecastDto} from "../../../data/OpenWeather/ForecastType.ts";
 import {getForecastDto} from "../../../api/openWeatherApi.ts";
 import ResultTableLoading from "./Component/ResultTableLoading.tsx";
 import ErrorContainer from "./Component/ErrorContainer.tsx";
+import WeatherChart from "./Component/WeatherChart.tsx";
+import {format} from "date-fns";
+import type {ChartData} from "../../../data/OpenWeather/ChartData.ts";
 
 export default function GetAllWeatherPage(){
     const [forecastDto, setforecastDto] = useState<ForecastDto | undefined>(undefined);
@@ -57,7 +60,20 @@ return(
         }
         {
             forecastDto &&
+            <>
+            <WeatherChart
+            chartDataList={
+                forecastDto.list.map((listItem):ChartData =>(
+            {
+                dateTime: format(new Date(listItem.dt*1000),"dd/MM/yyyy HH:mm:ss"),
+                temperature: listItem.main.temp,
+                humidity: listItem.main.humidity
+            }
+                ))
+            }
+            />
             <ResultTable forecastDto = {forecastDto}/>
+            </>
         }
 
 
