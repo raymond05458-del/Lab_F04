@@ -9,6 +9,9 @@
   background-size: contain;
   transition: 1s;
 }
+#refresh-btn *{
+  pointer-events:none;
+}
 #refresh-btn:hover{
   cursor:pointer;
   border-radius :50%;
